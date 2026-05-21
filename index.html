@@ -1,0 +1,556 @@
+# Cinematic Fitness Brand Website
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VISHNULAIDOFFL | Discipline Over Motivation</title>
+
+    <meta name="description"
+        content="Arthimalla Vishnu Vardhan - Fitness influencer focused on discipline, transformation and aesthetic physique development.">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #000;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR */
+
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            padding: 25px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-family: 'Anton', sans-serif;
+            font-size: 34px;
+            letter-spacing: 4px;
+            color: #ff2c2c;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: white;
+            margin-left: 35px;
+            font-size: 15px;
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #ff2c2c;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            min-height: 100vh;
+            background:
+                linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.85)),
+                url('image.jpeg');
+
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            padding: 0 8%;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 900px;
+        }
+
+        .hero-content h1 {
+            font-family: 'Anton', sans-serif;
+            font-size: 130px;
+            line-height: 1;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+        }
+
+        .hero-content h1 span {
+            color: #ff2c2c;
+            text-shadow: 0px 0px 25px rgba(255, 0, 0, 0.7);
+        }
+
+        .hero-content p {
+            font-size: 20px;
+            line-height: 1.9;
+            color: #d1d5db;
+            max-width: 700px;
+            margin-bottom: 40px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 18px 40px;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 2px;
+            transition: 0.4s;
+            border-radius: 5px;
+        }
+
+        .primary-btn {
+            background: #ff2c2c;
+            color: white;
+            box-shadow: 0px 0px 25px rgba(255, 0, 0, 0.5);
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-5px);
+            background: #ff0000;
+        }
+
+        .secondary-btn {
+            border: 2px solid white;
+            color: white;
+        }
+
+        .secondary-btn:hover {
+            background: white;
+            color: black;
+        }
+
+        /* SECTION TITLE */
+
+        .section-title {
+            font-family: 'Anton', sans-serif;
+            font-size: 90px;
+            text-align: center;
+            margin-bottom: 60px;
+            letter-spacing: 4px;
+        }
+
+        .red {
+            color: #ff2c2c;
+        }
+
+        /* MINDSET SECTION */
+
+        /* MINDSET SECTION */
+
+        .mindset {
+            padding: 140px 10%;
+
+            background:
+                linear-gradient(rgba(0, 0, 0, 0.82),
+                    rgba(0, 0, 0, 0.88)),
+                url('image.jpeg');
+
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+
+            text-align: center;
+            position: relative;
+        }
+
+        .mindset p {
+            max-width: 1000px;
+            margin: auto;
+            font-size: 24px;
+            line-height: 2;
+            color: #d1d5db;
+        }
+
+        /* QUOTE SECTION */
+
+        .quote {
+            min-height: 100vh;
+            background:
+                linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.85)),
+                url('image.jpeg');
+
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 50px;
+        }
+
+        .quote h1 {
+            font-family: 'Anton', sans-serif;
+            font-size: 120px;
+            line-height: 1.2;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+        }
+
+        /* SERVICES */
+
+        .services {
+            padding: 140px 8%;
+            background: #000;
+        }
+
+        .service-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 35px;
+        }
+
+        .service-box {
+            background: #0f0f0f;
+            padding: 50px 40px;
+            border: 1px solid #1f1f1f;
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 0, 0, 0.08);
+            transition: 0.5s;
+        }
+
+        .service-box:hover::before {
+            left: 0;
+        }
+
+        .service-box:hover {
+            transform: translateY(-10px);
+            border-color: #ff2c2c;
+        }
+
+        .service-box i {
+            font-size: 55px;
+            margin-bottom: 25px;
+            color: #ff2c2c;
+        }
+
+        .service-box h2 {
+            font-size: 35px;
+            margin-bottom: 20px;
+        }
+
+        .service-box p {
+            color: #d1d5db;
+            line-height: 1.8;
+        }
+
+        /* TRANSFORMATION */
+
+        .transformation {
+            padding: 140px 8%;
+            background: #050505;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            filter: grayscale(20%);
+            transition: 0.5s;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.03);
+            filter: grayscale(0%);
+        }
+
+        /* CONTACT */
+
+        .contact {
+            padding: 140px 8%;
+            text-align: center;
+            background: #000;
+        }
+
+        .contact h2 {
+            font-size: 35px;
+            margin-bottom: 25px;
+        }
+
+        .contact p {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: #d1d5db;
+        }
+
+        .socials {
+            margin-top: 40px;
+        }
+
+        .socials a {
+            color: white;
+            font-size: 40px;
+            margin: 0 18px;
+            transition: 0.3s;
+        }
+
+        .socials a:hover {
+            color: #ff2c2c;
+            transform: translateY(-5px);
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 30px;
+            text-align: center;
+            border-top: 1px solid #1f1f1f;
+            color: #777;
+            background: #050505;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 900px) {
+
+            .hero-content h1 {
+                font-size: 70px;
+            }
+
+            .quote h1 {
+                font-size: 60px;
+            }
+
+            .section-title {
+                font-size: 55px;
+            }
+
+            .mindset p {
+                font-size: 18px;
+            }
+
+            nav {
+                display: none;
+            }
+
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="logo">VISHNULAIDOFFL</div>
+
+        <nav>
+            <a href="#home">HOME</a>
+            <a href="#mindset">MINDSET</a>
+            <a href="#services">SERVICES</a>
+            <a href="#transform">TRANSFORM</a>
+            <a href="#contact">CONTACT</a>
+        </nav>
+
+    </header>
+
+    <!-- HERO -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <h1>
+                DISCIPLINE <br>
+                OVER <span>MOTIVATION</span>
+            </h1>
+
+            <p>
+                Arthimalla Vishnu Vardhan is building a movement focused on physique transformation,
+                discipline and mental strength. Your body changes when your mindset changes.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#contact" class="btn primary-btn">
+                    START TRANSFORMATION
+                </a>
+
+                <a href="#services" class="btn secondary-btn">
+                    VIEW SERVICES
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- MINDSET -->
+
+    <section class="mindset" id="mindset">
+
+        <h1 class="section-title">
+            BUILT THROUGH <span class="red">PAIN</span>
+        </h1>
+
+        <p>
+            Weakness disappears when discipline becomes your identity.
+            Every workout, every sacrifice and every early morning builds the version of you that most people never
+            become.
+            Stop waiting for motivation. Create standards and live by them.
+        </p>
+
+    </section>
+
+    <!-- QUOTE -->
+
+    <section class="quote">
+
+        <h1>
+            NO EXCUSES <br>
+            ONLY <span class="red">RESULTS</span>
+        </h1>
+
+    </section>
+
+    <!-- SERVICES -->
+
+    <section class="services" id="services">
+
+        <h1 class="section-title">
+            WHAT I <span class="red">DO</span>
+        </h1>
+
+        <div class="service-container">
+
+            <div class="service-box">
+                <i class="fa-solid fa-dumbbell"></i>
+                <h2>Workout Plans</h2>
+                <p>
+                    Customized training plans focused on muscle growth, strength and aesthetic physique development.
+                </p>
+            </div>
+
+            <div class="service-box">
+                <i class="fa-solid fa-fire"></i>
+                <h2>Fat Loss</h2>
+                <p>
+                    Structured fat loss systems combining training, nutrition and consistency.
+                </p>
+            </div>
+
+            <div class="service-box">
+                <i class="fa-solid fa-crown"></i>
+                <h2>Mindset Coaching</h2>
+                <p>
+                    Build confidence, discipline and a stronger mentality for life inside and outside the gym.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- TRANSFORMATION -->
+
+    <section class="transformation" id="transform">
+
+        <h1 class="section-title">
+            THE <span class="red">GRIND</span>
+        </h1>
+
+        <div class="gallery">
+
+            <img src="image.jpeg" alt="Fitness Image">
+            <img src="profile.jpg" alt="Fitness Image">
+            <img src="images.jpeg" alt="Fitness Image">
+
+        </div>
+
+    </section>
+
+    <!-- CONTACT -->
+
+    <section class="contact" id="contact">
+
+        <h1 class="section-title">
+            CONTACT <span class="red">ME</span>
+        </h1>
+
+        <h2>
+            START YOUR TRANSFORMATION TODAY
+        </h2>
+
+        <p>
+            Email: vishnuarthimalla1@gmail.com
+        </p>
+
+        <p>
+            Phone: 9392695873
+        </p>
+
+        <div class="socials">
+
+            <a href="https://www.instagram.com/vishnulaidoffl/" target="_blank">
+                <i class="fa-brands fa-instagram"></i>
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            © 2026 VISHNULAIDOFFL | ALL RIGHTS RESERVED
+        </p>
+
+    </footer>
+
+</body>
+
+</html>
